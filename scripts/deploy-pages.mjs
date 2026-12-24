@@ -38,6 +38,8 @@ if (!html.includes("_next/static")) throw new Error("Rendered HTML looks incompl
 
 // Node's native cpSync crashes on this machine's non-ASCII paths; copy by hand.
 const SKIP = new Set([".vite", "_headers", ".assetsignore", "vinext-client-entry-manifest.json"]);
+// Media kept in the repository but no longer used by the page.
+for (const f of ["frieren-demo.mp4", "instagram-amv.mp4", "instagram-amv.jpg"]) SKIP.add(f);
 function copyDir(from, to) {
   mkdirSync(to, { recursive: true });
   for (const entry of readdirSync(from, { withFileTypes: true })) {

@@ -1,343 +1,295 @@
-export const projects = [
+// Tous les textes du site. Chaque fait vient du CV, des diplômes ou des projets :
+// ne rien ajouter qui n’ait pas été confirmé par Rayan.
+
+export type Proof = { title: string; text: string };
+export type Need = {
+  id: string;
+  label: string;
+  answer: string;
+  proofs: Proof[];
+  tools: string;
+};
+
+export const needs: Need[] = [
   {
-    id: "armd",
-    number: "01",
-    title: "ARMD",
-    subtitle: "Le site d’un cabinet de conseil B2B.",
-    category: "SITE INSTITUTIONNEL · PROJET CLIENT",
-    url: "https://armdgroup.com",
-    tags: ["Direction artistique", "Astro / TypeScript", "SEO technique"],
-    description:
-      "Site institutionnel bilingue, multi-pages, pour un cabinet d’intelligence économique et d’influence stratégique : positionnement, méthode, expertises, références et prises de parole.",
-    proof:
-      "Direction artistique, design des pages, développement Astro et GSAP, mise en ligne sur Vercel et suivi Google Analytics 4. Livré en six semaines.",
-    note: "Projet client réalisé en 2026 avec Mad Makers.",
-    client: true,
-    features: ["Site bilingue", "Multi-pages", "SEO technique", "GA4"],
-    image: "/media/armd.webp",
+    id: "automatiser",
+    label: "Automatiser une tâche",
+    answer:
+      "Je pars de la tâche qui fait perdre du temps, je construis l’outil avec des agents d’IA, puis je vérifie ce qu’il produit.",
+    proofs: [
+      {
+        title: "Mad Makers",
+        text: "Un CRM et des campagnes email automatisées, construits sur mesure.",
+      },
+      {
+        title: "Invoka",
+        text: "Des tests et des contrôles de sécurité qui se lancent tout seuls à chaque changement.",
+      },
+    ],
+    tools: "Claude Code, Codex, GitHub Actions",
   },
   {
-    id: "expelled",
-    number: "02",
-    title: "EXPELLED",
-    subtitle: "Un jeu de cartes en ligne.",
-    category: "JEU DE CARTES EN LIGNE",
-    url: "https://directedbymaick.github.io",
-    tags: ["Conception produit", "Développement web", "Illustration IA"],
-    description:
-      "Un jeu de cartes avec boosters, collection personnelle, espace utilisateur, monétisation et arène joueur contre IA.",
-    proof:
-      "Conception du produit, développement des fonctionnalités et création des illustrations avec des outils d’IA.",
-    note: "Illustrations créées avec Midjourney et ChatGPT Images 2.",
-    features: [
-      "Boosters & tirages",
-      "Collection personnelle",
-      "Espace utilisateur",
-      "Monétisation",
-      "Arène contre IA",
+    id: "site",
+    label: "Créer un site ou un outil",
+    answer:
+      "Je comprends le besoin, je conçois, je fais développer par des agents d’IA, je teste et je mets en ligne.",
+    proofs: [
+      {
+        title: "ARMD",
+        text: "Le site bilingue d’un cabinet de conseil, livré en six semaines.",
+      },
+      {
+        title: "Invoka",
+        text: "Une plateforme communautaire en neuf langues, menée en solo.",
+      },
+      {
+        title: "BIM&CO",
+        text: "La gestion du site et de son back-office WordPress.",
+      },
     ],
-    image: null,
+    tools: "Next.js, Astro, WordPress, Framer, Figma, Docker",
+  },
+  {
+    id: "clients",
+    label: "Suivre vos clients et prospects",
+    answer:
+      "J’ai commencé par la relation client. Je sais ce qu’une équipe commerciale attend d’un CRM, parce que j’en ai utilisé avant de créer le mien avec l’IA.",
+    proofs: [
+      {
+        title: "Orange Business Services",
+        text: "Le suivi de dix clients, dont ECF et Fayat, et le développement commercial.",
+      },
+      {
+        title: "BIM&CO",
+        text: "Le lancement et la gestion des campagnes HubSpot.",
+      },
+      {
+        title: "Sud Toilettes Sèches",
+        text: "La prospection par téléphone, par email et sur LinkedIn.",
+      },
+    ],
+    tools: "HubSpot, Sales Navigator, Waalaxy",
+  },
+  {
+    id: "communication",
+    label: "Faire circuler l’information",
+    answer:
+      "Un outil ne sert à rien si l’équipe ne sait pas qu’il existe. J’organise l’information et je la rends facile à trouver.",
+    proofs: [
+      {
+        title: "VINCI Construction",
+        text: "La refonte et la gestion de l’arborescence SharePoint, des webinaires et des salons, avec articles, vidéos et infographies.",
+      },
+      {
+        title: "BIM&CO",
+        text: "Le calendrier éditorial et les supports visuels et vidéo.",
+      },
+    ],
+    tools: "SharePoint, After Effects, Premiere Pro, suite Adobe",
+  },
+  {
+    id: "data",
+    label: "Mieux utiliser vos données",
+    answer:
+      "Côté marketing, je connais déjà le suivi d’audience et les campagnes. Le mastère que je vise y ajoutera la méthode d’analyse.",
+    proofs: [
+      {
+        title: "ARMD",
+        text: "La mise en place du suivi d’audience avec Google Analytics 4.",
+      },
+      {
+        title: "Invoka",
+        text: "Une base PostgreSQL qui range les cartes, les joueurs et les échanges.",
+      },
+    ],
+    tools: "Google Analytics 4, HubSpot, PostgreSQL",
+  },
+];
+
+export const projects = [
+  {
+    id: "invoka",
+    title: "Invoka",
+    kind: "Projet personnel",
+    url: "https://invoka.gg",
+    text: "Une plateforme communautaire de cartes à collectionner : boosters, marché d’échange, guildes et quiz du jour. En neuf langues, avec plus de 8 000 cartes issues de 45 univers.",
+    role: "Tout, en solo : conception, design, développement avec des agents d’IA, tests, mise en ligne et suivi.",
+    note: "Projet non officiel. Les personnages et les illustrations appartiennent à leurs éditeurs. Progression d’exemple à l’écran.",
+    screen: "invoka",
+    video: true,
+    alt: "Pages d’Invoka : univers, activités et ouverture de boosters",
+  },
+  {
+    id: "armd",
+    title: "ARMD",
+    kind: "Projet client",
+    url: "https://armdgroup.com",
+    text: "Le site bilingue d’un cabinet d’intelligence économique et d’influence stratégique.",
+    role: "Direction artistique, design, développement Astro avec des agents d’IA, mise en ligne et suivi d’audience. Livré en six semaines.",
+    screen: "armd",
+    video: true,
+    alt: "Site ARMD : Faites reconnaître votre entreprise à sa juste valeur",
+  },
+  {
+    id: "madmakers",
+    title: "Mad Makers",
+    kind: "Mon projet de studio",
+    url: "https://www.mad-makers.fr",
+    text: "Le site de mon studio web et IA, en français et en anglais. Un personnage traverse les réalisations au rythme du défilement.",
+    role: "Direction artistique et design. Développement piloté avec l’IA.",
+    screen: "madmakers",
+    video: true,
+    alt: "Site mad-makers.fr : l’ouverture en vidéo, puis un personnage qui traverse les projets",
+  },
+  {
+    id: "maickstream",
+    title: "Maickstream",
+    kind: "Vidéo, sur mon temps personnel",
+    url: "https://www.youtube.com/@maickstream",
+    text: "Ma chaîne YouTube, environ 2 000 abonnés. Ici, un montage pour travailler le rythme et les effets.",
+    role: "Montage, motion design et identité visuelle, depuis 2022.",
+    screen: "maickstream",
+    video: true,
+    alt: "Montage vidéo : extraits d’animation et effets de lumière",
+  },
+];
+
+export const concepts = [
+  {
+    id: "expelled",
+    title: "EXPELLED",
+    url: "https://directedbymaick.github.io",
+    text: "Un jeu de cartes en ligne avec boosters, collection et arène contre l’IA. Illustrations créées avec Midjourney et ChatGPT Images 2.",
+    screen: "expelled",
+    video: false,
+    alt: "Trois cartes illustrées du jeu EXPELLED",
   },
   {
     id: "frieren",
-    number: "03",
     title: "Frieren",
-    subtitle: "Un site consacré à Frieren.",
-    category: "EXPÉRIENCE WEB IMMERSIVE",
     url: "https://frierenconcept.netlify.app",
-    tags: ["Direction artistique", "Interactions", "Développement"],
-    description:
-      "Un concept de site autour de Beyond Journey’s End, avec animations au défilement, vidéo et navigation interactive.",
-    proof:
-      "Direction artistique, composition des pages et développement des interactions.",
-    note: "Concept personnel non officiel. Aucun lien commercial avec les ayants droit.",
-    features: [
-      "Storytelling visuel",
-      "Animations au défilement",
-      "Interactions",
-      "Vidéo intégrée",
-    ],
-    image: "/media/frieren-2026.webp",
+    text: "Un site hommage à la série, avec animations au défilement et vidéo. Concept personnel, sans lien avec les ayants droit.",
+    screen: "frieren",
+    video: true,
+    alt: "Page d’accueil du concept Frieren : un lac et une forêt",
   },
   {
     id: "riot",
-    number: "04",
     title: "Riot MMO",
-    subtitle: "Un concept web pour Riot MMO.",
-    category: "CONCEPT WEB CINÉMATIQUE",
     url: "https://riot-mmo.mad-makers.fr",
-    tags: ["Direction artistique", "Three.js / WebGL", "Motion"],
-    description:
-      "Un concept de site pour explorer Runeterra, ses régions et son univers à travers une carte 3D et une navigation immersive.",
-    proof:
-      "Direction artistique, conception de l’interface et développement des interactions avec Three.js / WebGL.",
-    note: "Concept personnel non officiel. Projet indépendant de Riot Games.",
-    features: [
-      "Carte 3D",
-      "Univers & régions",
-      "Motion design",
-      "Navigation immersive",
-    ],
-    image: "/media/riot-2026.webp",
+    text: "L’univers de Runeterra à explorer sur une carte 3D. Concept personnel, indépendant de Riot Games.",
+    screen: "riot",
+    video: true,
+    alt: "Page d’accueil du concept Riot MMO : le mot Runeterra devant un paysage de ruines",
   },
 ];
-export const jobs = [
+
+export type Step = {
+  date: string;
+  company: string;
+  logo?: string;
+  role: string;
+  work: string;
+  study?: { title: string; detail: string; list?: { name: string; code: string }[]; more?: string };
+  planned?: boolean;
+};
+
+// Du plus récent au plus ancien : le poste à gauche, ce que j’apprenais en même temps à droite.
+export const path: Step[] = [
   {
-    company: "Maickstream",
-    logo: "maickstream",
-    logoTone: "light",
-    logoFiles: ["twitch.svg", "youtube.svg"],
-    track: "a1",
-    role: "Créateur de contenu",
-    date: "2022 — aujourd’hui",
-    start: 2022,
-    end: 2026.77,
-    meta: "Twitch & YouTube · activité personnelle, toujours en cours",
-    summary: "Une grande partie de mon activité : produire, monter, publier.",
-    details: [
-      "Création de contenus pour Twitch et YouTube, en direct et en vidéo.",
-      "Montage vidéo et motion design des contenus publiés.",
-      "Image de marque de la chaîne : identité visuelle et supports.",
-      "Environ 2 000 abonnés sur YouTube, jusqu’à 10–30 k vues sur certaines vidéos.",
-    ],
-    tags: ["Twitch", "YouTube", "Montage vidéo", "Image de marque"],
+    date: "2027",
+    company: "Votre entreprise",
+    role: "Alternance de 12 à 24 mois",
+    work: "Je peux commencer dès la signature du contrat.",
+    study: {
+      title: "Mastère Transformation Digitale, Data et IA",
+      detail: "ISCOD, Bac+5, 100 % à distance. Candidature en cours.",
+    },
+    planned: true,
   },
   {
+    date: "Depuis sept. 2025",
     company: "Mad Makers",
-    logo: "madmakers",
-    logoTone: "dark",
-    role: "Web designer & marketing digital indépendant",
-    date: "2025 — aujourd’hui",
-    start: 2025.67,
-    end: 2026.77,
-    meta: "Freelance, en attendant le poste qui me correspond",
-    summary: "Mettre mes compétences au service de clients, le temps de trouver le bon poste.",
-    details: [
-      "Création de sites sur mesure : direction artistique, design et développement.",
-      "Premier projet client livré : le site institutionnel ARMD, en six semaines.",
-      "Conception et lancement de mad-makers.fr, la vitrine de l’activité.",
-      "Prospection automatisée : CRM et campagnes email sur mesure.",
-    ],
-    tags: ["Freelance", "Sites web", "Direction artistique", "IA"],
+    logo: "madmakers.png",
+    role: "Mon projet de studio web et IA",
+    work: "Un premier site client livré, un CRM et des campagnes email automatisées.",
   },
   {
+    date: "Déc. 2024 à sept. 2025",
     company: "VINCI Construction",
-    logo: "vinci",
-    logoTone: "light",
-    role: "Chargé de marketing digital",
-    date: "2024 — 2025",
-    start: 2024.67,
-    end: 2025.67,
-    meta: "Nanterre · Alternance, master 2e année · Hybride",
-    summary: "Des contenus aux événements, faire circuler les idées.",
-    details: [
-      "Création d’articles, vidéos, infographies et supports de communication.",
-      "Refonte et gestion de l’arborescence SharePoint.",
-      "Organisation et coordination de webinaires, conférences et salons.",
-      "Gestion de projets avec les équipes internes et les partenaires externes.",
-    ],
-    tags: ["SharePoint", "Communication", "Gestion de projet"],
+    logo: "vinci.png",
+    role: "Chargé de mission marketing digital et communication, en alternance",
+    work: "Refonte et gestion de l’arborescence SharePoint, webinaires et salons, articles et vidéos. Projets menés avec les équipes internes et des partenaires externes.",
+    study: {
+      title: "Manager de la Stratégie Marketing",
+      detail: "École DSP, 2e année. Diplôme de niveau Bac+5.",
+    },
   },
   {
+    date: "2023 à 2024",
     company: "BIM&CO",
-    logo: "bim",
-    logoTone: "light",
-    role: "Expert Marketing Digital",
-    date: "2023 — 2024",
-    start: 2023.67,
-    end: 2024.67,
-    meta: "Alternance, master 1re année · Marketing & contenu",
-    summary: "Relier campagnes, CRM et production de contenu.",
-    details: [
-      "Lancement et gestion de campagnes marketing avec HubSpot.",
-      "Gestion du site et du back-office WordPress.",
-      "Création de supports visuels et vidéos ; gestion du calendrier éditorial.",
-    ],
-    tags: ["HubSpot", "WordPress", "Contenu"],
+    logo: "bim.png",
+    role: "Expert marketing digital, en alternance",
+    work: "Campagnes HubSpot, gestion du site WordPress, supports visuels et vidéo, calendrier éditorial.",
+    study: {
+      title: "Manager de la Stratégie Marketing",
+      detail: "École DSP, 1re année.",
+    },
   },
   {
+    date: "Depuis 2022",
+    company: "Maickstream",
+    role: "Créateur de contenu, sur mon temps personnel",
+    work: "Vidéos et directs sur YouTube et Twitch, montage, motion design et identité visuelle de la chaîne.",
+  },
+  {
+    date: "2021 à 2022",
     company: "Sud Toilettes Sèches",
-    logo: "sts",
-    logoTone: "light",
-    role: "Créateur de contenu & Business developer",
-    date: "2021 — 2022",
-    start: 2021.67,
-    end: 2022.67,
-    meta: "Alternance, master 1re année · Communication & développement commercial",
-    summary: "Créer du contenu et développer la prospection.",
-    details: [
-      "Production de contenus visuels et vidéos, calendrier éditorial et community management.",
-      "Prospection téléphonique et par email.",
-      "Campagnes LinkedIn avec Waalaxy et Sales Navigator.",
-    ],
-    tags: ["Création", "Prospection", "LinkedIn"],
+    logo: "sts.png",
+    role: "Contenu et développement commercial, en alternance",
+    work: "Contenus et réseaux sociaux, prospection par téléphone, par email et sur LinkedIn.",
+    study: {
+      title: "Master Marketing Digital",
+      detail: "ISCOD, 1re année, non poursuivi.",
+    },
   },
   {
+    date: "2020 à 2021",
     company: "Ineoprod",
-    logo: "ineoprod",
-    logoTone: "dark",
-    role: "Créateur de contenu & Business developer",
-    date: "2020 — 2021",
-    start: 2020.67,
-    end: 2021.67,
-    meta: "Alternance, bachelor · Communication & développement commercial",
-    summary: "Associer créativité et développement commercial.",
-    details: [
-      "Création de supports visuels et vidéos ; community management.",
-      "Prospection téléphonique et par email.",
-      "Campagnes LinkedIn avec LinkHelper et Sales Navigator.",
-    ],
-    tags: ["Contenu", "Community management"],
+    logo: "ineoprod.png",
+    role: "Contenu et développement commercial, en alternance",
+    work: "Supports visuels et vidéo, animation des réseaux sociaux, prospection.",
+    study: {
+      title: "Bachelor Responsable Marketing Opérationnel",
+      detail: "Césame Sup.",
+    },
   },
   {
-    company: "E-commerce indépendant",
-    logo: "ecommerce",
-    logoTone: "light",
-    logoFiles: ["shopify.svg"],
-    role: "Cofondateur · Marketing & acquisition",
-    date: "2019 — 2020",
-    start: 2019,
-    end: 2020,
-    meta: "Projet indépendant, avec un associé",
-    summary: "Lancer des marques en ligne, du produit jusqu’aux ventes.",
-    details: [
-      "Création de boutiques en ligne sur Shopify, pour plusieurs marques lancées dans l’année.",
-      "Création et sélection de produits.",
-      "Campagnes Facebook Ads : création de publicités, ciblage et pilotage.",
-      "Suivi et optimisation de campagnes publicitaires.",
-      "De nombreuses formations en e-commerce suivies en parallèle : un vrai bagage technique, à la base de la suite de mon parcours.",
-    ],
-    tags: ["Shopify", "Facebook Ads", "E-commerce", "Formations"],
+    date: "Nov. 2019 à sept. 2020",
+    company: "Adéna",
+    role: "Cofondateur de la plateforme e-commerce",
+    work: "Création et gestion de la boutique Shopify, sélection des produits, référencement et campagnes Facebook Ads.",
   },
   {
+    date: "2016 à 2019",
     company: "Orange Business Services",
-    logo: "orange",
-    logoTone: "dark",
+    logo: "orange.png",
     role: "Gestionnaire de portefeuille",
-    date: "2016 — 2019",
-    start: 2016,
-    end: 2019,
-    meta: "Relation client & développement commercial",
-    summary: "Comprendre les besoins, entretenir la relation.",
-    details: [
-      "Gestion multicanale d’un portefeuille de 10 clients, dont ECF et Fayat.",
-      "Développement commercial auprès des comptes suivis.",
-      "Organisation et réalisation de challenges internes.",
-    ],
-    tags: ["Relation client", "Commercial", "Coordination"],
+    work: "Suivi de dix clients, dont ECF et Fayat, développement commercial et animation de challenges internes.",
+    study: {
+      title: "Gestionnaire d’Unité Commerciale",
+      detail: "CCI Sud Formation, 2016 à 2018. Bac+2, niveau BTS.",
+    },
   },
 ];
-export const certs = [
-  [
-    "RNCP36129",
-    "Chef de projet en intelligence artificielle",
-    "Pilotage de projets et stratégie IA.",
-  ],
-  [
-    "RNCP37827",
-    "Développeur en intelligence artificielle",
-    "Développement de solutions d’intelligence artificielle.",
-  ],
-  [
-    "RS6891 · Certif’IAG",
-    "Contenus multimédias & IA responsable",
-    "Produire et réviser du contenu professionnel multimédia en utilisant les outils d’IA générative de façon responsable. Certifopac.",
-  ],
-  [
-    "RS6776",
-    "Création rédactionnelle & visuelle avec l’IA",
-    "Certification de création de contenu rédactionnel et visuel par l’usage responsable de l’IA générative.",
-  ],
-];
-export const education = [
-  {
-    id: "cesame",
-    short: "Césame Sup",
-    logoFile: "cesame.png",
-    logoTone: "light",
-    year: 2021,
-    start: 2020.67,
-    end: 2021.67,
-    date: "2020 — 2021",
-    title: "Stratégies Marketing Opérationnel",
-    school: "Césame Sup",
-    level: "Bachelor, en alternance",
-    code: "",
-    note: "Une année de bachelor en alternance chez Ineoprod.",
-  },
-  {
-    id: "iscod",
-    short: "Master · ISCOD",
-    year: 2022,
-    start: 2021.67,
-    end: 2022.67,
-    date: "2021 — 2022",
-    title: "Master Marketing Digital",
-    school: "ISCOD",
-    level: "Master 1re année, en alternance · non poursuivi",
-    code: "",
-    note: "Une année de master en alternance chez Sud Toilettes Sèches, que je n’ai pas pu poursuivre.",
-  },
-  {
-    id: "dsp",
-    short: "Master · École DSP",
-    logoFile: "dsp.svg",
-    logoTone: "light",
-    year: 2025,
-    start: 2023.67,
-    end: 2025.67,
-    date: "2023 — 2025",
-    title: "Manager de la Stratégie Marketing",
-    school: "École DSP",
-    level: "Bac+5 · Master ou équivalent, en alternance",
-    code: "",
-    note: "Deux années en alternance : BIM&CO (2023 — 2024), puis VINCI Construction (2024 — 2025).",
-  },
-  {
-    id: "framer",
-    logoFile: "framer.svg",
-    logoTone: "dark",
-    short: "Framer",
-    year: 2026,
-    at: 2026.04,
-    date: "Janv. 2026",
-    title: "Créer son premier site web no code avec Framer",
-    school: "Product builder no-code",
-    level: "Bloc de compétences",
-    code: "RNCP39108BC02",
-  },
-];
+
 export const skills = [
-  {
-    id: "marketing",
-    label: "Marketing B2B",
-    title: "Campagnes & coordination",
-    text: "Campagnes CRM, LinkedIn et prospection, calendrier éditorial, webinaires, conférences et salons. Le lien entre les équipes internes et les partenaires.",
-    tools: ["HubSpot", "LinkedIn", "Sales Navigator", "Waalaxy", "Facebook Ads", "Shopify", "SharePoint"],
-  },
-  {
-    id: "contenus",
-    label: "Contenus & vidéo",
-    title: "Raconter le métier",
-    text: "Articles, infographies, supports de communication, montage vidéo et motion design pour le web et les réseaux sociaux.",
-    tools: ["After Effects", "Premiere Pro", "Suite Adobe", "Création éditoriale"],
-  },
-  {
-    id: "web",
-    label: "Web",
-    title: "Sites qui convainquent",
-    text: "Conception, design et développement de sites rapides, accessibles et bien référencés, du site institutionnel à l’expérience 3D.",
-    tools: ["Figma", "Spline", "Astro", "Next.js", "GSAP", "Three.js / WebGL", "WordPress", "Framer", "Vercel"],
-    extra: "SEO technique · Accessibilité WCAG 2.2 AA · Core Web Vitals",
-  },
-  {
-    id: "ia",
-    label: "IA & automatisation",
-    title: "Produire plus, mieux",
-    text: "Agents de développement, génération d’images et de vidéos, prospection automatisée avec un CRM et des campagnes email sur mesure.",
-    tools: ["Claude Code", "Codex", "Antigravity", "Midjourney", "ChatGPT Images", "Grok Imagine"],
-  },
+  { label: "IA et automatisation", tools: "Claude Code, Codex, Antigravity, Midjourney, ChatGPT Images, Grok Imagine" },
+  { label: "Web, développement assisté par IA", tools: "Next.js, TypeScript, Astro, PostgreSQL, Docker, WordPress, Framer, Figma, Three.js, Vercel, SEO technique, accessibilité" },
+  { label: "Marketing et clients", tools: "HubSpot, LinkedIn Sales Navigator, Waalaxy, Facebook Ads, Shopify, Google Analytics 4" },
+  { label: "Communication et vidéo", tools: "SharePoint, After Effects, Premiere Pro, suite Adobe" },
 ];
+
 export const links = {
   email: "rayan.mpondo@gmail.com",
   phone: "07 66 03 98 08",
@@ -346,6 +298,5 @@ export const links = {
   youtube: "https://www.youtube.com/@maickstream",
   instagram: "https://www.instagram.com/darthmaick/",
   twitch: "https://www.twitch.tv/maickstream",
-  studio: "https://www.mad-makers.fr",
   cv: "/CV_Rayan_MPONDO.pdf",
 };
