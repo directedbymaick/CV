@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import CopyEmail from "./copy-email";
+import { Mark, ToolIcon, ToolList, WithIcons } from "./logos";
 import Menu from "./menu";
 import RowTitle from "./row-title";
 import Scene from "./scene";
@@ -127,7 +128,10 @@ export default function Home() {
                       <span>{p.title}</span>
                     </span>
                   </h3>
-                  <p className="kind">{p.kind}</p>
+                  <p className="kind">
+                    <Mark of={p.title} />
+                    {p.kind}
+                  </p>
                   <p className="what">{p.text}</p>
                   <p className="role">{p.role}</p>
                   <a className="btn btn-soft" href={p.url} target="_blank" rel="noreferrer">
@@ -184,13 +188,18 @@ export default function Home() {
                       <dl>
                         {n.proofs.map((q) => (
                           <div key={q.title + q.text}>
-                            <dt>{q.title}</dt>
+                            <dt>
+                              <Mark of={q.title} />
+                              {q.title}
+                            </dt>
                             <dd>{q.text}</dd>
                           </div>
                         ))}
                         <div>
                           <dt>Avec</dt>
-                          <dd>{n.tools}</dd>
+                          <dd>
+                            <ToolList names={n.tools} />
+                          </dd>
                         </div>
                       </dl>
                     </div>
@@ -211,14 +220,22 @@ export default function Home() {
               <li key={s.company} className="step">
                 <p className="date">{s.date}</p>
                 <div className="job">
-                  <h3>{s.company}</h3>
-                  <p className="job-role">{s.role}</p>
-                  <p className="job-work">{s.work}</p>
+                  <Mark of={s.company} free={s.planned} />
+                  <div>
+                    <h3>{s.company}</h3>
+                    <p className="job-role">{s.role}</p>
+                    <p className="job-work">
+                      <WithIcons text={s.work} />
+                    </p>
+                  </div>
                 </div>
                 {s.study ? (
                   <div className="study">
-                    <h4>{s.study.title}</h4>
-                    <p>{s.study.detail}</p>
+                    <Mark of={s.study.school} />
+                    <div>
+                      <h4>{s.study.title}</h4>
+                      <p>{s.study.detail}</p>
+                    </div>
                   </div>
                 ) : null}
               </li>
@@ -230,7 +247,9 @@ export default function Home() {
               {skills.map((s) => (
                 <div key={s.label}>
                   <dt>{s.label}</dt>
-                  <dd>{s.tools}</dd>
+                  <dd>
+                    <ToolList names={s.tools} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -251,6 +270,7 @@ export default function Home() {
                 {links.phone}
               </a>
               <a className="btn btn-soft" href={links.linkedin} target="_blank" rel="noreferrer">
+                <ToolIcon of="LinkedIn" />
                 LinkedIn
                 <Out />
               </a>
@@ -282,18 +302,21 @@ export default function Home() {
             <ul>
               <li>
                 <a href={links.youtube} target="_blank" rel="noreferrer">
+                  <ToolIcon of="YouTube" />
                   YouTube
                   <Out />
                 </a>
               </li>
               <li>
                 <a href={links.twitch} target="_blank" rel="noreferrer">
+                  <ToolIcon of="Twitch" />
                   Twitch
                   <Out />
                 </a>
               </li>
               <li>
                 <a href={links.instagram} target="_blank" rel="noreferrer">
+                  <ToolIcon of="Instagram" />
                   Instagram
                   <Out />
                 </a>

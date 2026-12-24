@@ -85,7 +85,7 @@ export const needs: Need[] = [
         text: "Le calendrier éditorial et les supports visuels et vidéo.",
       },
     ],
-    tools: "SharePoint, After Effects, Premiere Pro, suite Adobe",
+    tools: "SharePoint, After Effects, Premiere Pro, Suite Adobe",
   },
   {
     id: "data",
@@ -187,10 +187,9 @@ export const concepts = [
 export type Step = {
   date: string;
   company: string;
-  logo?: string;
   role: string;
   work: string;
-  study?: { title: string; detail: string; list?: { name: string; code: string }[]; more?: string };
+  study?: { school: string; title: string; detail: string; list?: { name: string; code: string }[]; more?: string };
   planned?: boolean;
 };
 
@@ -202,6 +201,7 @@ export const path: Step[] = [
     role: "Alternance de 12 à 24 mois",
     work: "Je peux commencer dès la signature du contrat.",
     study: {
+      school: "ISCOD",
       title: "Mastère Transformation Digitale, Data et IA",
       detail: "ISCOD, Bac+5, 100 % à distance. Candidature en cours.",
     },
@@ -210,17 +210,16 @@ export const path: Step[] = [
   {
     date: "Depuis sept. 2025",
     company: "Mad Makers",
-    logo: "madmakers.png",
     role: "Mon projet de studio web et IA",
     work: "Un premier site client livré, un CRM et des campagnes email automatisées.",
   },
   {
     date: "Déc. 2024 à sept. 2025",
     company: "VINCI Construction",
-    logo: "vinci.png",
     role: "Chargé de mission marketing digital et communication, en alternance",
     work: "Refonte et gestion de l’arborescence SharePoint, webinaires et salons, articles et vidéos. Projets menés avec les équipes internes et des partenaires externes.",
     study: {
+      school: "École DSP",
       title: "Manager de la Stratégie Marketing",
       detail: "École DSP, 2e année. Diplôme de niveau Bac+5.",
     },
@@ -228,10 +227,10 @@ export const path: Step[] = [
   {
     date: "2023 à 2024",
     company: "BIM&CO",
-    logo: "bim.png",
     role: "Expert marketing digital, en alternance",
     work: "Campagnes HubSpot, gestion du site WordPress, supports visuels et vidéo, calendrier éditorial.",
     study: {
+      school: "École DSP",
       title: "Manager de la Stratégie Marketing",
       detail: "École DSP, 1re année.",
     },
@@ -245,10 +244,10 @@ export const path: Step[] = [
   {
     date: "2021 à 2022",
     company: "Sud Toilettes Sèches",
-    logo: "sts.png",
     role: "Contenu et développement commercial, en alternance",
     work: "Contenus et réseaux sociaux, prospection par téléphone, par email et sur LinkedIn.",
     study: {
+      school: "ISCOD",
       title: "Master Marketing Digital",
       detail: "ISCOD, 1re année, non poursuivi.",
     },
@@ -256,10 +255,10 @@ export const path: Step[] = [
   {
     date: "2020 à 2021",
     company: "Ineoprod",
-    logo: "ineoprod.png",
     role: "Contenu et développement commercial, en alternance",
     work: "Supports visuels et vidéo, animation des réseaux sociaux, prospection.",
     study: {
+      school: "Césame Sup",
       title: "Bachelor Responsable Marketing Opérationnel",
       detail: "Césame Sup.",
     },
@@ -267,16 +266,16 @@ export const path: Step[] = [
   {
     date: "Nov. 2019 à sept. 2020",
     company: "Adéna",
-    role: "Cofondateur de la plateforme e-commerce",
+    role: "Cofondateur de la plateforme e‑commerce",
     work: "Création et gestion de la boutique Shopify, sélection des produits, référencement et campagnes Facebook Ads.",
   },
   {
     date: "2016 à 2019",
     company: "Orange Business Services",
-    logo: "orange.png",
     role: "Gestionnaire de portefeuille",
     work: "Suivi de dix clients, dont ECF et Fayat, développement commercial et animation de challenges internes.",
     study: {
+      school: "CCI Sud Formation",
       title: "Gestionnaire d’Unité Commerciale",
       detail: "CCI Sud Formation, 2016 à 2018. Bac+2, niveau BTS.",
     },
@@ -285,9 +284,9 @@ export const path: Step[] = [
 
 export const skills = [
   { label: "IA et automatisation", tools: "Claude Code, Codex, Antigravity, Midjourney, ChatGPT Images, Grok Imagine" },
-  { label: "Web, développement assisté par IA", tools: "Next.js, TypeScript, Astro, PostgreSQL, Docker, WordPress, Framer, Figma, Three.js, Vercel, SEO technique, accessibilité" },
+  { label: "Web, développement assisté par IA", tools: "Next.js, TypeScript, Astro, PostgreSQL, Docker, WordPress, Framer, Figma, Three.js, Vercel, SEO technique, Accessibilité" },
   { label: "Marketing et clients", tools: "HubSpot, LinkedIn Sales Navigator, Waalaxy, Facebook Ads, Shopify, Google Analytics 4" },
-  { label: "Communication et vidéo", tools: "SharePoint, After Effects, Premiere Pro, suite Adobe" },
+  { label: "Communication et vidéo", tools: "SharePoint, After Effects, Premiere Pro, Suite Adobe" },
 ];
 
 export const links = {

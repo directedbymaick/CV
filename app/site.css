@@ -40,6 +40,51 @@
   font-size: 16px;
 }
 
+/* ——— Logos : un carré arrondi pour les entreprises, le logo seul pour les outils ——— */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--mark, 64px);
+  height: var(--mark, 64px);
+  border-radius: 23%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--trait);
+}
+.mark-text {
+  background: var(--verre);
+  font-size: calc(var(--mark, 64px) * 0.34);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+/* « Votre entreprise » : la place est libre */
+.mark-free {
+  border: 2px dashed rgb(243 241 236 / 0.5);
+  box-shadow: none;
+}
+.ico {
+  flex: none;
+  width: var(--ico, 1.05em);
+  height: var(--ico, 1.05em);
+  object-fit: contain;
+}
+.btn .ico {
+  --ico: 18px;
+  margin-right: 8px;
+}
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.tool-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  white-space: nowrap;
+}
+
 /* ——— La scène : le mur, puis le nom, puis le portrait et les écrans ——— */
 .wall,
 .cast {
@@ -304,6 +349,12 @@ html:not(.scene) :is(.wall, .cast, .pause) {
 .concepts-note {
   color: var(--doux);
 }
+.kind {
+  --mark: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
 .what {
   text-wrap: pretty;
 }
@@ -511,17 +562,24 @@ html:not(.scene) :is(.wall, .cast, .pause) {
 }
 .row dl {
   display: grid;
-  gap: 6px;
+  /* la première colonne prend la largeur du nom le plus long */
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
   margin-top: 16px;
   font-size: 15px;
 }
 .row dl > div {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 16px;
+  display: contents;
 }
 .row dt {
+  --mark: 1.4em;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
   font-weight: 600;
+}
+.row .tool-list {
+  color: var(--papier);
 }
 .row dd {
   color: var(--doux);
@@ -611,6 +669,15 @@ html:not(.scene) :is(.wall, .cast, .pause) {
   padding-top: 0.55em;
   color: var(--doux);
 }
+.job {
+  --mark: clamp(44px, 4.4vw, 68px);
+  display: flex;
+  gap: clamp(14px, 1.7vw, 26px);
+}
+/* centré sur la première ligne du nom */
+.job > .mark {
+  margin-top: -4px;
+}
 .job h3 {
   font-size: clamp(30px, 3.7vw, 58px);
   font-weight: 600;
@@ -626,7 +693,15 @@ html:not(.scene) :is(.wall, .cast, .pause) {
   color: var(--doux);
   text-wrap: pretty;
 }
+.job-work .ico {
+  display: inline-block;
+  margin-right: 0.28em;
+  vertical-align: -0.16em;
+}
 .study {
+  --mark: 44px;
+  display: flex;
+  gap: 14px;
   padding-top: 0.75em;
 }
 .study h4 {
@@ -644,18 +719,25 @@ html:not(.scene) :is(.wall, .cast, .pause) {
   scroll-margin-top: calc(var(--top) + 32px);
 }
 .tools dl {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px clamp(20px, 3vw, 52px);
   margin-top: 24px;
+}
+/* même grille que le parcours : le groupe à gauche, ses outils à droite */
+.tools dl > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 3.8fr);
+  gap: clamp(20px, 3vw, 52px);
+  padding: 26px 0;
+  border-top: 1px solid var(--trait);
 }
 .tools dt {
   font-weight: 600;
+  text-wrap: balance;
 }
-.tools dd {
-  margin-top: 6px;
-  color: var(--doux);
-  font-size: 16px;
+.tools .tool-list {
+  --ico: 28px;
+  gap: 16px clamp(16px, 1.6vw, 28px);
+  font-size: clamp(17px, 1.25vw, 19px);
+  letter-spacing: -0.015em;
 }
 @supports (animation-timeline: view()) {
   .scene .step {
@@ -728,7 +810,9 @@ html:not(.scene) :is(.wall, .cast, .pause) {
   gap: 24px;
 }
 .foot a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 12px 0;
   text-underline-offset: 4px;
 }
@@ -924,9 +1008,11 @@ html:not(.scene) .pause {
     font-size: 13px;
     line-height: 1.35;
   }
-  .row dl > div {
+  .row dl {
     grid-template-columns: 1fr;
-    gap: 0;
+  }
+  .row dl > div {
+    display: block;
   }
   .row-lead {
     font-size: 16px;
@@ -953,9 +1039,26 @@ html:not(.scene) .pause {
   .study {
     margin-top: 14px;
   }
-  .tools dl {
+  .job,
+  .study {
+    gap: 14px;
+  }
+  .job {
+    --mark: 42px;
+  }
+  .row dt {
+    --mark: 1.3em;
+    align-items: center;
+  }
+  .tools dl > div {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 14px;
+    padding: 20px 0 24px;
+  }
+  .tools .tool-list {
+    --ico: 24px;
+    gap: 13px 22px;
+    font-size: 17px;
   }
   .end-main {
     max-width: none;
@@ -1053,7 +1156,7 @@ html:not(.scene) .pause {
   }
   .row dl {
     margin-top: 10px;
-    gap: 3px;
+    row-gap: 3px;
     font-size: 14px;
   }
   .scene .project {
@@ -1088,8 +1191,38 @@ html:not(.scene) .pause {
   .row h3 {
     font-size: 6svh;
   }
+  .row-lead {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .row dl {
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
   .scene .row-more > div > :last-child {
     padding-bottom: 14px;
+  }
+}
+
+/* ——— Fenêtres d’ordinateur basses et étroites ——— */
+@media (min-width: 861px) and (max-height: 760px) and (max-aspect-ratio: 3 / 2) {
+  .row h3 {
+    font-size: 5.4svh;
+  }
+  .rows {
+    margin-top: 12px;
+  }
+  .row-lead {
+    font-size: 14.5px;
+    line-height: 1.38;
+  }
+  .row dl {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.38;
+  }
+  .scene .row-more > div > :last-child {
+    padding-bottom: 10px;
   }
 }
 
@@ -1133,6 +1266,19 @@ html:not(.scene) :is(.film, .know, .way) {
   }
 }
 
+/* ——— Contrastes élevés (réglage de l’appareil) ——— */
+@media (forced-colors: active) {
+  .mark-text {
+    border: 1px solid;
+  }
+}
+/* sans la scène, le fond devient clair : les logos blancs passent au noir */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  html:not(.scene) .ico-clair {
+    filter: brightness(0);
+  }
+}
+
 /* ——— Impression : noir sur blanc, tout le contenu ——— */
 @media print {
   :root {
@@ -1153,6 +1299,18 @@ html:not(.scene) :is(.film, .know, .way) {
   .project-text > .btn,
   .shot {
     display: none !important;
+  }
+  .ico-clair {
+    filter: brightness(0);
+  }
+  .mark-free {
+    border-color: #999;
+  }
+  .job {
+    --mark: 30pt;
+  }
+  .study {
+    --mark: 24pt;
   }
   .hero {
     height: auto;
